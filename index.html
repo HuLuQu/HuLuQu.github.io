@@ -6,17 +6,22 @@
   <title>高校教授个人主页</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f3f6fc;
       --card: #ffffff;
-      --text: #1f2a37;
-      --muted: #4b5563;
-      --primary: #1d4ed8;
-      --border: #e5e7eb;
-      --tag-bg: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -24,103 +29,174 @@
       font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .container {
-      max-width: 1080px;
-      margin: 24px auto;
-      padding: 0 16px 24px;
+      max-width: 1240px;
+      margin: 28px auto;
+      padding: 0 20px 28px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow);
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 16px;
-      align-items: center;
+    .sidebar-wrap {
+      position: relative;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-head {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
     .avatar {
-      width: 120px;
-      height: 120px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      border: 3px solid #dbeafe;
+      border: 4px solid var(--primary-soft);
       object-fit: cover;
       background: #e5e7eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
     }
 
-    h1, h2 {
+    h1, h2, h3 {
       margin: 0 0 8px;
       line-height: 1.3;
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 24px;
+      margin-top: 10px;
     }
 
     h2 {
-      font-size: 22px;
-      color: #111827;
-      margin-bottom: 12px;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #0f172a;
     }
 
     p {
-      margin: 8px 0;
+      margin: 6px 0;
       color: var(--muted);
     }
 
     .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-top: 10px;
+      justify-content: center;
     }
 
     .tag {
       display: inline-block;
-      background: var(--tag-bg);
+      background: #eff6ff;
       color: var(--primary);
       border: 1px solid #bfdbfe;
       border-radius: 999px;
-      font-size: 13px;
-      padding: 4px 10px;
+      font-size: 12px;
+      padding: 3px 10px;
     }
 
-    .grid-2 {
+    .profile-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .profile-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .profile-item p {
+      margin: 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .profile-item strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu a {
+      color: #334155;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      transform: translateX(2px);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
+    .hero-card p {
+      margin-top: 0;
+    }
+
     ul {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       padding-left: 20px;
     }
 
     li {
-      margin-bottom: 8px;
-      color: var(--muted);
-    }
-
-    .highlight {
-      color: #111827;
-      font-weight: 600;
+      margin-bottom: 7px;
+      color: #334155;
     }
 
     .timeline-item {
-      border-left: 3px solid #bfdbfe;
-      padding: 0 0 10px 14px;
-      margin-left: 6px;
-      margin-bottom: 8px;
+      border-left: 3px solid #93c5fd;
+      padding: 2px 0 8px 14px;
+      margin-left: 4px;
+      margin-bottom: 7px;
     }
 
     .timeline-year {
@@ -128,35 +204,50 @@
       font-weight: 700;
     }
 
-    .contact a {
-      color: var(--primary);
-      text-decoration: none;
-      margin-right: 12px;
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .contact a:hover {
-      text-decoration: underline;
+    .links a {
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 14px;
+    }
+
+    .links a:hover {
+      background: #dbeafe;
     }
 
     footer {
       text-align: center;
-      color: #6b7280;
+      color: #64748b;
       font-size: 14px;
-      margin-top: 18px;
+      padding: 6px 0;
     }
 
-    @media (max-width: 800px) {
-      .hero {
+    @media (max-width: 1024px) {
+      .container {
         grid-template-columns: 1fr;
-        text-align: center;
       }
 
-      .avatar {
-        margin: 0 auto;
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
       }
 
-      .grid-2 {
-        grid-template-columns: 1fr;
+      .container {
+        padding: 0 14px 20px;
       }
     }
   </style>
@@ -241,7 +332,11 @@
     }
 
     function renderLabelRow(item) {
-      return `<p><span class="highlight">${escapeHtml(item.label)}：</span> ${escapeHtml(item.value)}</p>`;
+      return `
+        <div class="profile-item">
+          <p><strong>${escapeHtml(item.label)}：</strong>${escapeHtml(item.value)}</p>
+        </div>
+      `;
     }
 
     function renderList(items) {
@@ -251,8 +346,7 @@
     function renderApp(data) {
       document.title = data.pageTitle;
 
-      const profileLeft = data.profile.left.map(renderLabelRow).join("");
-      const profileRight = data.profile.right.map(renderLabelRow).join("");
+      const profileItems = [...data.profile.left, ...data.profile.right].map(renderLabelRow).join("");
       const tags = data.hero.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
       const achievements = data.achievements
         .map(
@@ -271,64 +365,87 @@
         )
         .join("");
 
+      const menuItems = [
+        { id: "about", label: "个人简介" },
+        { id: "lab", label: "实验室介绍" },
+        { id: "achievements", label: "代表性成果" },
+        { id: "papers", label: "论文成果" },
+        { id: "books", label: "专著出版" },
+        { id: "projects", label: "项目与经费" },
+        { id: "admissions", label: "招生信息" },
+        { id: "contact", label: "联系与链接" }
+      ];
+      const menuHtml = menuItems
+        .map((item) => `<a href="#${item.id}">${escapeHtml(item.label)}</a>`)
+        .join("");
+
       const appHtml = `
         <div class="container">
-          <section class="card hero">
-            <img class="avatar" src="${escapeHtml(data.hero.avatarUrl)}" alt="${escapeHtml(data.hero.avatarAlt)}" />
-            <div>
-              <h1>${escapeHtml(data.hero.nameAndTitle)}</h1>
+          <aside class="sidebar-wrap">
+            <div class="sidebar">
+              <section class="card">
+                <div class="profile-head">
+                  <img class="avatar" src="${escapeHtml(data.hero.avatarUrl)}" alt="${escapeHtml(data.hero.avatarAlt)}" />
+                  <h1>${escapeHtml(data.hero.nameAndTitle)}</h1>
+                  <div class="meta">${tags}</div>
+                </div>
+                <h3>个人信息</h3>
+                <div class="profile-grid">${profileItems}</div>
+              </section>
+
+              <section class="card">
+                <h3>目录导航</h3>
+                <nav class="menu">${menuHtml}</nav>
+              </section>
+            </div>
+          </aside>
+
+          <div class="content">
+            <section id="about" class="card hero-card">
+              <h2>个人简介</h2>
               <p>${escapeHtml(data.hero.intro)}</p>
-              <div class="meta">${tags}</div>
-            </div>
-          </section>
+            </section>
 
-          <section class="card">
-            <h2>个人信息</h2>
-            <div class="grid-2">
-              <div>${profileLeft}</div>
-              <div>${profileRight}</div>
-            </div>
-          </section>
+            <section id="lab" class="card">
+              <h2>实验室介绍</h2>
+              <p>${escapeHtml(data.lab.description)}</p>
+              ${renderList(data.lab.points)}
+            </section>
 
-          <section class="card">
-            <h2>实验室介绍</h2>
-            <p>${escapeHtml(data.lab.description)}</p>
-            ${renderList(data.lab.points)}
-          </section>
+            <section id="achievements" class="card">
+              <h2>代表性成果</h2>
+              ${achievements}
+            </section>
 
-          <section class="card">
-            <h2>代表性成果</h2>
-            ${achievements}
-          </section>
+            <section id="papers" class="card">
+              <h2>论文（示例）</h2>
+              ${renderList(data.papers)}
+            </section>
 
-          <section class="card">
-            <h2>论文（示例）</h2>
-            ${renderList(data.papers)}
-          </section>
+            <section id="books" class="card">
+              <h2>专著（示例）</h2>
+              ${renderList(data.books)}
+            </section>
 
-          <section class="card">
-            <h2>专著（示例）</h2>
-            ${renderList(data.books)}
-          </section>
+            <section id="projects" class="card">
+              <h2>项目与经费（示例）</h2>
+              ${renderList(data.projects)}
+            </section>
 
-          <section class="card">
-            <h2>项目与经费（示例）</h2>
-            ${renderList(data.projects)}
-          </section>
+            <section id="admissions" class="card">
+              <h2>学生培养与招生</h2>
+              <p>${escapeHtml(data.admissions.intro)}</p>
+              ${renderList(data.admissions.points)}
+            </section>
 
-          <section class="card">
-            <h2>学生培养与招生</h2>
-            <p>${escapeHtml(data.admissions.intro)}</p>
-            ${renderList(data.admissions.points)}
-          </section>
+            <section id="contact" class="card">
+              <h2>联系与链接</h2>
+              <div class="links">${links}</div>
+              <p>${escapeHtml(data.note)}</p>
+            </section>
 
-          <section class="card contact">
-            <h2>联系与链接</h2>
-            <p>${links}</p>
-            <p>${escapeHtml(data.note)}</p>
-          </section>
-
-          <footer>${escapeHtml(data.footer)}</footer>
+            <footer>${escapeHtml(data.footer)}</footer>
+          </div>
         </div>
       `;
 
