@@ -1,11 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>我的个人介绍</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校教授个人主页</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #4b5563;
+      --primary: #1d4ed8;
+      --border: #e5e7eb;
+      --tag-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #dbeafe;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    h1, h2 {
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      font-size: 13px;
+      padding: 4px 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .highlight {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .timeline-item {
+      border-left: 3px solid #bfdbfe;
+      padding: 0 0 10px 14px;
+      margin-left: 6px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-year {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .avatar {
+        margin: 0 auto;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>👋 你好，我是 [你的名字]</h1>
-    <p>欢迎来到我的个人主页！</p>
+  <main id="app"></main>
+
+  <script>
+    const siteData = {
+      pageTitle: "王明教授 | 个人主页",
+      hero: {
+        nameAndTitle: "王明 教授 / 博士生导师",
+        intro:
+          "清华大学计算机科学与技术系教授，智能计算实验室带头人。研究方向为人工智能、机器学习、教育数字化与智能医疗。",
+        avatarUrl: "https://via.placeholder.com/240x240.png?text=Professor",
+        avatarAlt: "王明教授头像",
+        tags: ["国家杰青", "教育部创新团队负责人", "IEEE Senior Member"]
+      },
+      profile: {
+        left: [
+          { label: "单位", value: "清华大学计算机科学与技术系" },
+          { label: "职务", value: "智能计算实验室主任" },
+          { label: "邮箱", value: "ming.wang@university.edu.cn" },
+          { label: "办公地点", value: "信息楼 A402" }
+        ],
+        right: [
+          { label: "招生方向", value: "人工智能、数据挖掘、医学影像分析" },
+          { label: "教学课程", value: "机器学习、深度学习导论、科研方法" },
+          { label: "个人主页", value: "https://example-professor-homepage.edu" }
+        ]
+      },
+      lab: {
+        description:
+          "智能计算实验室成立于 2016 年，聚焦“AI + 教育”“AI + 医疗”。团队目前有教师 6 人、博士后 4 人、博士生 18 人、硕士生 25 人，与多家医院和头部企业建立了长期合作。",
+        points: [
+          "近五年承担国家级和省部级课题 20+ 项。",
+          "团队毕业生主要去向：高校、科研院所、头部科技企业。",
+          "实验室欢迎有数学与编程基础、热爱科研的同学加入。"
+        ]
+      },
+      achievements: [
+        { year: "2025", text: "主持国家重点研发计划“智能教育大模型关键技术研究”。" },
+        { year: "2024", text: "团队成果获省部级科技进步一等奖。" },
+        { year: "2023", text: "研发的医学影像辅助诊断系统在三家三甲医院试点上线。" },
+        { year: "2022", text: "获批国家自然科学基金重点项目。" }
+      ],
+      papers: [
+        "Wang M*, Li H, Zhao Y. Multi-modal Learning for Smart Education. IEEE Transactions on Neural Networks and Learning Systems, 2025.",
+        "Wang M*, Chen X, Sun Q. Federated Diagnosis with Privacy Preservation. Nature Communications, 2024.",
+        "Zhang L, Wang M*. Efficient Large Model Adaptation in Medical Imaging. CVPR, 2023."
+      ],
+      books: [
+        "《人工智能导论：理论、方法与实践》，高等教育出版社，2024。",
+        "《机器学习与科研创新方法》，清华大学出版社，2022。"
+      ],
+      projects: [
+        "国家重点研发计划：智能教育大模型（2025-2028），项目负责人。",
+        "国家自然科学基金重点项目：医学多模态学习（2022-2026），项目负责人。",
+        "企业合作项目：智慧校园知识引擎（2023-2025），技术负责人。"
+      ],
+      admissions: {
+        intro:
+          "每年招收博士生 2-3 名、硕士生 4-6 名。鼓励学生参与真实课题，支持国际会议交流与联合培养。",
+        points: [
+          "招收对象：计算机、数学、自动化、生物医学工程等相关专业。",
+          "建议准备：数学基础（线代/概率）、Python 编程、英文阅读能力。",
+          "申请方式：发送简历、成绩单和研究兴趣说明到联系邮箱。"
+        ]
+      },
+      links: [
+        { label: "邮箱", href: "mailto:ming.wang@university.edu.cn" },
+        { label: "Google Scholar", href: "https://scholar.google.com" },
+        { label: "GitHub", href: "https://github.com" }
+      ],
+      note: "注：以上论文、项目和专著为演示示例，可按需替换为真实内容。",
+      footer: "© 2026 王明教授个人主页 | 最后更新：2026-04"
+    };
+
+    function escapeHtml(text) {
+      const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(text).replace(/[&<>"']/g, (char) => map[char]);
+    }
+
+    function renderLabelRow(item) {
+      return `<p><span class="highlight">${escapeHtml(item.label)}：</span> ${escapeHtml(item.value)}</p>`;
+    }
+
+    function renderList(items) {
+      return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+    }
+
+    function renderApp(data) {
+      document.title = data.pageTitle;
+
+      const profileLeft = data.profile.left.map(renderLabelRow).join("");
+      const profileRight = data.profile.right.map(renderLabelRow).join("");
+      const tags = data.hero.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+      const achievements = data.achievements
+        .map(
+          (item) => `
+            <div class="timeline-item">
+              <div class="timeline-year">${escapeHtml(item.year)}</div>
+              <p>${escapeHtml(item.text)}</p>
+            </div>
+          `
+        )
+        .join("");
+      const links = data.links
+        .map(
+          (link) =>
+            `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
+        )
+        .join("");
+
+      const appHtml = `
+        <div class="container">
+          <section class="card hero">
+            <img class="avatar" src="${escapeHtml(data.hero.avatarUrl)}" alt="${escapeHtml(data.hero.avatarAlt)}" />
+            <div>
+              <h1>${escapeHtml(data.hero.nameAndTitle)}</h1>
+              <p>${escapeHtml(data.hero.intro)}</p>
+              <div class="meta">${tags}</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>个人信息</h2>
+            <div class="grid-2">
+              <div>${profileLeft}</div>
+              <div>${profileRight}</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>实验室介绍</h2>
+            <p>${escapeHtml(data.lab.description)}</p>
+            ${renderList(data.lab.points)}
+          </section>
+
+          <section class="card">
+            <h2>代表性成果</h2>
+            ${achievements}
+          </section>
+
+          <section class="card">
+            <h2>论文（示例）</h2>
+            ${renderList(data.papers)}
+          </section>
+
+          <section class="card">
+            <h2>专著（示例）</h2>
+            ${renderList(data.books)}
+          </section>
+
+          <section class="card">
+            <h2>项目与经费（示例）</h2>
+            ${renderList(data.projects)}
+          </section>
+
+          <section class="card">
+            <h2>学生培养与招生</h2>
+            <p>${escapeHtml(data.admissions.intro)}</p>
+            ${renderList(data.admissions.points)}
+          </section>
+
+          <section class="card contact">
+            <h2>联系与链接</h2>
+            <p>${links}</p>
+            <p>${escapeHtml(data.note)}</p>
+          </section>
+
+          <footer>${escapeHtml(data.footer)}</footer>
+        </div>
+      `;
+
+      document.getElementById("app").innerHTML = appHtml;
+    }
+
+    renderApp(siteData);
+  </script>
 </body>
 </html>
